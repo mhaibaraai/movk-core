@@ -17,7 +17,7 @@ packages:
 overrides:
   h3: 1.15.11
   nuxt-site-config: 5.0.3
-  site-config-stack: 5.0.3
+  site-config-stack: 5.1.1
   typescript: ^6.0.3
 
 allowBuilds:
