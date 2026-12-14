@@ -12,75 +12,37 @@ links:
 
 ## 用法
 
-`getStats` 方法遍历整个树，并返回一个包含其统计信息的对象。
+`total` 是节点总数，`leaves` 是叶子数，`branches` 是有子节点的节点数。`depth` 是最大层数，根节点算第一层。
 
 ```ts [example.ts]
 import { Tree } from '@movk/core'
 
 const tree = [
   {
-    id: 1,
+    id: 'a',
+    name: 'Alpha',
     children: [
-      { id: 2 },
-      {
-        id: 3,
-        children: [
-          { id: 4 }
-        ]
-      }
+      { id: 'b', name: 'Beta' }
     ]
   }
 ]
 
-const stats = Tree.getStats(tree)
-
-/*
-stats 将会是:
-{
-  total: 4,     // 总节点数
-  leafCount: 2, // 叶子节点数
-  maxDepth: 2,  // 最大深度
-  minDepth: 1   // 最小深度（叶子节点中）
-}
-*/
+console.log(Tree.getStats(tree)) // { total: 2, leaves: 1, depth: 2, branches: 1 }
 ```
 
 ## API
 
-`getStats<T extends TreeNode>(tree: T[], config?: TreeConfig): { total: number; leafCount: number; maxDepth: number; minDepth: number }`{lang="ts-type"}
+`getStats<T = any>(tree: TreeNode<T> | TreeNode<T>[], config?: TreeConfigInput): TreeStats`{lang="ts-type"}
 
 ### 参数
 
 ::field-group
-  ::field{name="tree" type="T[]" required}
-  源树形结构数组。
+  ::field{name="tree" type="TreeNode<T> | TreeNode<T>[]" required}
+  可以传入单个根节点或根节点数组。
   ::
 
-  :::field{name="config" type="TreeConfig"}
-  用于自定义树形结构中 `id`, `pid`, `children` 键名的配置对象。:
-  :::collapsible
-    ::field-group
-      ::field{name="id" type="string"}
-      可选。指定节点唯一标识符的键名。默认为 "id"。
-      ::
-
-      ::field{name="pid" type="string"}
-      可选。指定节点父级标识符的键名。默认为 "pid"。
-      ::
-
-      ::field{name="children" type="string"}
-      可选。指定子节点数组的键名。默认为 "children"。
-      ::
-    ::
-  :::
-  :::
-::
-
-### 返回值
-
-::field-group
-  ::field{name="object"}
-  返回一个包含 `total`, `leafCount`, `maxDepth`, `minDepth` 属性的统计对象。
+  ::field{name="config" type="TreeConfigInput"}
+  按需指定 `id`、`pid`、`children` 字段名，未指定的字段使用同名默认值。
   ::
 ::
 

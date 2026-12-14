@@ -1,9 +1,9 @@
 ---
 title: validate
-description: 验证树的结构是否有效，检查重复 ID 和循环引用。
+description: 检查树中节点的 ID 与子节点结构，返回校验结果和错误列表。
 seo:
   title: validate
-  description: Validate the integrity of a tree structure, returning whether it is valid along with a list of errors describing any problems.
+  description: 检查树中节点的 ID 与子节点结构，返回校验结果和错误列表。
 links:
   - label: GitHub
     icon: i-lucide-github
@@ -12,86 +12,44 @@ links:
 
 ## 用法
 
-`validate` 方法用于验证树的结构是否有效。它主要检查两个问题：
-1.  是否存在重复的节点 `id`。
-2.  是否存在循环引用（即一个节点是其自身的祖先）。
+读取 `isValid` 和 `errors` 判断结果。ID 必须是唯一的非空字符串，子节点字段如存在必须是数组。循环中的重复 ID 可能先被报告为重复。
 
 ```ts [example.ts]
 import { Tree } from '@movk/core'
 
-// 有效的树
-const validTree = [
+const tree = [
   {
-    id: 1,
+    id: 'a',
+    name: 'Alpha',
     children: [
-      { id: 2 }
+      { id: 'b', name: 'Beta' }
     ]
   }
 ]
-Tree.validate(validTree) // 不会抛出错误
 
-// 无效的树 (重复ID)
-const invalidTree1 = [
-  { id: 1 },
-  { id: 1 }
-]
-try {
-  Tree.validate(invalidTree1)
-}
-catch (e) {
-  console.error(e.message) // "Duplicate ID found: 1"
-}
-
-// 无效的树 (循环引用)
-const node1 = { id: 1 }
-const node2 = {
-  id: 2,
-  children: [node1]
-}
-node1.children = [node2]
-const invalidTree2 = [node1]
-try {
-  Tree.validate(invalidTree2)
-}
-catch (e) {
-  console.error(e.message) // "Circular reference detected in node ID: 2"
-}
+console.log(Tree.validate(tree).isValid) // true
+const result = Tree.validate([
+  { id: 'a' },
+  { id: 'a' }
+])
+console.log(result.isValid, result.errors.length) // false 1
 ```
 
 ## API
 
-`validate<T extends TreeNode>(tree: T[], config?: TreeConfig): void`{lang="ts-type"}
+`validate<T = any>(tree: TreeNode<T> | TreeNode<T>[], config?: TreeConfigInput): { isValid: boolean, errors: string[] }`{lang="ts-type"}
 
 ### 参数
 
 ::field-group
-  ::field{name="tree" type="T[]" required}
-  源树形结构数组。
+  ::field{name="tree" type="TreeNode<T> | TreeNode<T>[]" required}
+  可以传入单个根节点或根节点数组。
   ::
 
-  :::field{name="config" type="TreeConfig"}
-  用于自定义树形结构中 `id`, `pid`, `children` 键名的配置对象。
-  :::collapsible
-    ::field-group
-      ::field{name="id" type="string"}
-      可选。指定节点唯一标识符的键名。默认为 "id"。
-      ::
-
-      ::field{name="pid" type="string"}
-      可选。指定节点父级标识符的键名。默认为 "pid"。
-      ::
-
-      ::field{name="children" type="string"}
-      可选。指定子节点数组的键名。默认为 "children"。
-      ::
-    ::
-  :::
-  :::
+  ::field{name="config" type="TreeConfigInput"}
+  按需指定 `id`、`pid`、`children` 字段名，未指定的字段使用同名默认值。
+  ::
 ::
-
-### 返回值
-
-如果树结构无效，此方法会抛出一个 `Error`。
 
 ## Changelog
 

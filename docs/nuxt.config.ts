@@ -1,5 +1,6 @@
 import { fileURLToPath } from 'node:url'
 import pkg from '../package.json'
+import prepareSkills, { skillsDir } from './prepare-skills.mjs'
 
 const chatModel = process.env.NUXT_PUBLIC_AI_CHAT_MODEL || 'cloudflare/@cf/qwen/qwen3.8-27b'
 const localD1Id = '00000000-0000-0000-0000-000000000000'
@@ -7,6 +8,14 @@ const databaseId = process.env.CLOUDFLARE_D1_DATABASE_ID || localD1Id
 
 export default defineNuxtConfig({
   extends: ['@movk/nuxt-docs'],
+
+  hooks: {
+    'modules:before': prepareSkills
+  },
+
+  agentDiscovery: {
+    skills: { dir: skillsDir }
+  },
 
   modules: [
     '@nuxtjs/i18n'

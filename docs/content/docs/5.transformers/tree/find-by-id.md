@@ -12,66 +12,41 @@ links:
 
 ## 用法
 
-`findById` 方法通过节点的 `id` 快速查找并返回对应的节点。这是一个高效率的查找操作。
+严格比较字符串 ID，未命中返回 `undefined`。请在构建树之前统一字段类型。
 
 ```ts [example.ts]
 import { Tree } from '@movk/core'
 
 const tree = [
   {
-    id: 1,
-    name: 'A',
+    id: 'a',
+    name: 'Alpha',
     children: [
-      { id: 2, name: 'B' }
+      { id: 'b', name: 'Beta' }
     ]
   }
 ]
 
-const node = Tree.findById(tree, 2)
-
-// node => { id: 2, name: 'B' }
+console.log(Tree.findById(tree, 'b')?.name) // 'Beta'
 ```
 
 ## API
 
-`findById<T extends TreeNode>(tree: T[], id: number | string, config?: TreeConfig): T | undefined`{lang="ts-type"}
+`findById<T = any>(tree: TreeNode<T> | TreeNode<T>[], id: string, config?: TreeConfigInput): TreeNode<T> | undefined`{lang="ts-type"}
 
 ### 参数
 
 ::field-group
-  ::field{name="tree" type="T[]" required}
-  源树形结构数组。
+  ::field{name="tree" type="TreeNode<T> | TreeNode<T>[]" required}
+  可以传入单个根节点或根节点数组。
   ::
 
-  ::field{name="id" type="number | string" required}
-  需要查找的节点的 ID。
+  ::field{name="id" type="string" required}
+  要查找的字符串 ID。
   ::
 
-  :::field{name="config" type="TreeConfig"}
-  用于自定义树形结构中 `id`, `pid`, `children` 键名的配置对象。
-  :::collapsible
-    ::field-group
-      ::field{name="id" type="string"}
-      可选。指定节点唯一标识符的键名。默认为 "id"。
-      ::
-
-      ::field{name="pid" type="string"}
-      可选。指定节点父级标识符的键名。默认为 "pid"。
-      ::
-
-      ::field{name="children" type="string"}
-      可选。指定子节点数组的键名。默认为 "children"。
-      ::
-    ::
-  :::
-  :::
-::
-
-### 返回值
-
-::field-group
-  ::field{name="T | undefined"}
-  返回找到的节点，如果未找到则返回 `undefined`。
+  ::field{name="config" type="TreeConfigInput"}
+  按需指定 `id`、`pid`、`children` 字段名，未指定的字段使用同名默认值。
   ::
 ::
 

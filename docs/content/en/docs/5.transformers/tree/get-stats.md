@@ -12,75 +12,37 @@ links:
 
 ## Usage
 
-The `getStats` method traverses the entire tree and returns an object containing its statistics.
+`total` counts nodes, `leaves` counts leaves and `branches` counts nodes with children. `depth` counts levels starting at one for the root.
 
 ```ts [example.ts]
 import { Tree } from '@movk/core'
 
 const tree = [
   {
-    id: 1,
+    id: 'a',
+    name: 'Alpha',
     children: [
-      { id: 2 },
-      {
-        id: 3,
-        children: [
-          { id: 4 }
-        ]
-      }
+      { id: 'b', name: 'Beta' }
     ]
   }
 ]
 
-const stats = Tree.getStats(tree)
-
-/*
-stats will be:
-{
-  total: 4,     // total number of nodes
-  leafCount: 2, // number of leaf nodes
-  maxDepth: 2,  // maximum depth
-  minDepth: 1   // minimum depth (among leaf nodes)
-}
-*/
+console.log(Tree.getStats(tree)) // { total: 2, leaves: 1, depth: 2, branches: 1 }
 ```
 
 ## API
 
-`getStats<T extends TreeNode>(tree: T[], config?: TreeConfig): { total: number; leafCount: number; maxDepth: number; minDepth: number }`{lang="ts-type"}
+`getStats<T = any>(tree: TreeNode<T> | TreeNode<T>[], config?: TreeConfigInput): TreeStats`{lang="ts-type"}
 
 ### Parameters
 
 ::field-group
-  ::field{name="tree" type="T[]" required}
-  The source tree array.
+  ::field{name="tree" type="TreeNode<T> | TreeNode<T>[]" required}
+  A single root node or an array of roots.
   ::
 
-  :::field{name="config" type="TreeConfig"}
-  Configuration object for customizing the `id`, `pid`, `children` key names in the tree structure.
-  :::collapsible
-    ::field-group
-      ::field{name="id" type="string"}
-      Optional. The key name for the node's unique identifier. Defaults to "id".
-      ::
-
-      ::field{name="pid" type="string"}
-      Optional. The key name for the node's parent identifier. Defaults to "pid".
-      ::
-
-      ::field{name="children" type="string"}
-      Optional. The key name for the children array. Defaults to "children".
-      ::
-    ::
-  :::
-  :::
-::
-
-### Returns
-
-::field-group
-  ::field{name="object"}
-  Returns a statistics object containing `total`, `leafCount`, `maxDepth`, and `minDepth` properties.
+  ::field{name="config" type="TreeConfigInput"}
+  Override any of `id`, `pid` and `children`. Each omitted key defaults to its own name.
   ::
 ::
 

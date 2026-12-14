@@ -13,91 +13,47 @@ navigation.badge: v1.3.1
 
 ## 用法
 
-`updateNode` 定位 `node[config.id] === targetId` 的节点，以 `updater` 返回的新节点替换之。它仅重建从根到目标的路径，未触及的分支保持原引用；未命中时原样返回同一棵树。
+返回新数组，仅重建命中节点及其祖先。找不到 ID 时返回原数组。回调要保留仍需使用的字段和子节点。
 
 ```ts [example.ts]
 import { Tree } from '@movk/core'
 
 const tree = [
   {
-    id: '1',
+    id: 'a',
+    name: 'Alpha',
     children: [
-      { id: '2', name: '旧' }
+      { id: 'b', name: 'Beta' }
     ]
   }
 ]
 
-const next = Tree.updateNode(tree, '2', ({ node }) => ({ ...node, name: '新' }))
-
-// tree 保持不变
-// next[0].children[0].name === '新'
-// next[0].children[0] 是新引用，未命中的兄弟分支保持原引用
+const next = Tree.updateNode(tree, 'b', ({ node }) => ({ ...node, name: 'New' }))
+console.log(Tree.findById(next, 'b')?.name) // 'New'
+console.log(Tree.findById(tree, 'b')?.name) // 'Beta'
 ```
 
 ## API
 
-`updateNode<T>(tree: TreeNode<T>[], targetId: string, updater: TreeTransformer<T, T>, config?: TreeConfig): TreeNode<T>[]`{lang="ts-type"}
+`updateNode<T = any>(tree: TreeNode<T>[], targetId: string, updater: TreeTransformer<T, T>, config?: TreeConfigInput): TreeNode<T>[]`{lang="ts-type"}
 
 ### 参数
 
 ::field-group
   ::field{name="tree" type="TreeNode<T>[]" required}
-  源树形结构数组。
+  根节点数组。
   ::
 
   ::field{name="targetId" type="string" required}
-  目标节点的 ID，与 `config.id` 指定的键名进行匹配。
+  目标节点的字符串 ID，按配置的 ID 字段严格匹配。
   ::
 
-  :::field{name="updater" type="TreeTransformer<T, T>" required}
-  节点更新函数，对命中的节点调用，返回替换后的节点。
-  该函数接收一个包含以下属性的 `context` 对象：
-  :::collapsible
-    ::field-group
-      ::field{name="node" type="TreeNode<T>"}
-      当前命中的节点。
-      ::
+  ::field{name="updater" type="TreeTransformer<T, T>" required}
+  返回替换目标节点的完整对象。要保留子树，请保留原节点的子节点字段。 回调接收 `node`、从零开始的 `depth`、`path` 和同级索引 `index`。
+  ::
 
-      ::field{name="depth" type="number"}
-      节点的深度（根节点为 0）。
-      ::
-
-      ::field{name="path" type="TreeNode<T>[]"}
-      从根节点到当前节点的路径数组（包含当前节点）。
-      ::
-
-      ::field{name="index" type="number"}
-      当前节点在其同级节点中的索引。
-      ::
-    ::
-  :::
-  :::
-
-  :::field{name="config" type="TreeConfig"}
-  用于自定义树形结构中 `id`, `pid`, `children` 键名的配置对象。
-  :::collapsible
-    ::field-group
-      ::field{name="id" type="string"}
-      可选。指定节点唯一标识符的键名。默认为 "id"。
-      ::
-
-      ::field{name="pid" type="string"}
-      可选。指定节点父级标识符的键名。默认为 "pid"。
-      ::
-
-      ::field{name="children" type="string"}
-      可选。指定子节点数组的键名。默认为 "children"。
-      ::
-    ::
-  :::
-  :::
-::
-
-### 返回值
-
-::field-group
-  ::field{name="TreeNode<T>[]"}
-  更新后的新树形结构数组；未命中时返回原树。
+  ::field{name="config" type="TreeConfigInput"}
+  按需指定 `id`、`pid`、`children` 字段名，未指定的字段使用同名默认值。
   ::
 ::
 

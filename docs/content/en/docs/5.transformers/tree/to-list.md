@@ -1,9 +1,9 @@
 ---
 title: toList
-description: Flatten a tree back into a flat array using the configured fields, the inverse of fromList for persistence and serialization.
+description: Flatten nodes in depth-first order, removing the children field and preserving existing parent IDs.
 seo:
   title: toList
-  description: Flatten a tree back into a flat array using the configured fields, the inverse of fromList for persistence and serialization.
+  description: Flatten nodes in depth-first order, removing the children field and preserving existing parent IDs.
 links:
   - label: GitHub
     icon: i-lucide-github
@@ -12,70 +12,38 @@ links:
 
 ## Usage
 
-The `toList` method converts a nested tree structure back into a flat array. It is the inverse operation of `fromList`.
+Returns records in depth-first order without the children field. Existing parent IDs survive. Missing parent IDs are not inferred.
 
 ```ts [example.ts]
 import { Tree } from '@movk/core'
 
 const tree = [
   {
-    id: 1,
-    pid: 0,
-    name: 'root',
+    id: 'a',
+    name: 'Alpha',
     children: [
-      { id: 2, pid: 1, name: 'child 1' },
-      { id: 3, pid: 1, name: 'child 2' }
+      { id: 'b', name: 'Beta' }
     ]
   }
 ]
 
-const list = Tree.toList(tree)
-/*
-list will be:
-[
-  { id: 1, pid: 0, name: 'root' },
-  { id: 2, pid: 1, name: 'child 1' },
-  { id: 3, pid: 1, name: 'child 2' }
-]
-*/
+const rows = Tree.toList(tree)
+console.log(rows.map(row => row.id)) // ['a', 'b']
 ```
 
 ## API
 
-`toList<T extends TreeNode>(tree: T[], config?: TreeConfig): T[]`{lang="ts-type"}
+`toList<T = any>(tree: TreeNode<T> | TreeNode<T>[], config?: TreeConfigInput): T[]`{lang="ts-type"}
 
 ### Parameters
 
 ::field-group
-  ::field{name="tree" type="T[]" required}
-  The nested tree array of nodes.
+  ::field{name="tree" type="TreeNode<T> | TreeNode<T>[]" required}
+  A single root node or an array of roots.
   ::
 
-  :::field{name="config" type="TreeConfig"}
-  Configuration object for customizing the `id`, `pid`, `children` key names in the tree structure.
-  :::collapsible
-    ::field-group
-      ::field{name="id" type="string"}
-      Optional. The key name for the node's unique identifier. Defaults to "id".
-      ::
-
-      ::field{name="pid" type="string"}
-      Optional. The key name for the node's parent identifier. Defaults to "pid".
-      ::
-
-      ::field{name="children" type="string"}
-      Optional. The key name for the children array. Defaults to "children".
-      ::
-    ::
-  :::
-  :::
-::
-
-### Returns
-
-::field-group
-  ::field{name="T[]"}
-  Returns a flat array of nodes.
+  ::field{name="config" type="TreeConfigInput"}
+  Override any of `id`, `pid` and `children`. Each omitted key defaults to its own name.
   ::
 ::
 

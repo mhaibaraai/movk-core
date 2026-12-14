@@ -12,79 +12,32 @@ links:
 
 ## 用法
 
-`fromList` 方法将一个扁平的、包含父子关系（通过 `pid`）的数组转换为树形结构。
+父节点可以排在子节点之后。父 ID 缺失、找不到或为数字 0 时，该项成为根节点。先保证 ID 唯一且类型一致。原有子节点会被重新构建。
 
 ```ts [example.ts]
 import { Tree } from '@movk/core'
 
 const list = [
-  { id: 1, pid: 0, name: 'root' },
-  { id: 2, pid: 1, name: 'child 1' },
-  { id: 3, pid: 1, name: 'child 2' },
-  { id: 4, pid: 2, name: 'grandchild' }
+  { key: 'b', parent: 'a' },
+  { key: 'a', parent: null }
 ]
-
-const tree = Tree.fromList(list)
-
-/*
-tree 将会是:
-[
-  {
-    id: 1,
-    pid: 0,
-    name: 'root',
-    children: [
-      {
-        id: 2,
-        pid: 1,
-        name: 'child 1',
-        children: [
-          { id: 4, pid: 2, name: 'grandchild', children: [] }
-        ]
-      },
-      { id: 3, pid: 1, name: 'child 2', children: [] }
-    ]
-  }
-]
-*/
+const tree = Tree.fromList(list, { id: 'key', pid: 'parent' })
+console.log(tree[0]?.children?.[0]?.key) // 'b'
 ```
 
 ## API
 
-`fromList<T extends TreeNode>(list: T[], config?: TreeConfig): T[]`{lang="ts-type"}
+`fromList<T = any>(list: T[], config?: TreeConfigInput): TreeNode<T>[]`{lang="ts-type"}
 
 ### 参数
 
 ::field-group
   ::field{name="list" type="T[]" required}
-  包含父子关系的扁平数组。
+  待转换的扁平记录。先统一节点与父节点的 ID 类型。
   ::
 
-  :::field{name="config" type="TreeConfig"}
-  用于自定义树形结构中 `id`, `pid`, `children` 键名的配置对象。
-  :::collapsible
-    ::field-group
-      ::field{name="id" type="string"}
-      可选。指定节点唯一标识符的键名。默认为 "id"。
-      ::
-
-      ::field{name="pid" type="string"}
-      可选。指定节点父级标识符的键名。默认为 "pid"。
-      ::
-
-      ::field{name="children" type="string"}
-      可选。指定子节点数组的键名。默认为 "children"。
-      ::
-    ::
-  :::
-  :::
-::
-
-### 返回值
-
-::field-group
-  ::field{name="T[]"}
-  返回一个树形结构的节点数组。
+  ::field{name="config" type="TreeConfigInput"}
+  按需指定 `id`、`pid`、`children` 字段名，未指定的字段使用同名默认值。
   ::
 ::
 

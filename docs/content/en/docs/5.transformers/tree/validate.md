@@ -1,9 +1,9 @@
 ---
 title: validate
-description: Validate the integrity of a tree structure, returning whether it is valid along with a list of errors describing any problems.
+description: Check tree IDs and children and return a validation result with errors.
 seo:
   title: validate
-  description: Validate the integrity of a tree structure, returning whether it is valid along with a list of errors describing any problems.
+  description: Check tree IDs and children and return a validation result with errors.
 links:
   - label: GitHub
     icon: i-lucide-github
@@ -12,86 +12,44 @@ links:
 
 ## Usage
 
-The `validate` method checks whether a tree structure is valid. It primarily checks for two issues:
-1. Whether there are duplicate node `id`s.
-2. Whether there are circular references (i.e., a node is an ancestor of itself).
+Inspect `isValid` and `errors`. IDs must be unique nonempty strings. If present, children must be an array. A cycle can surface as a duplicate ID.
 
 ```ts [example.ts]
 import { Tree } from '@movk/core'
 
-// Valid tree
-const validTree = [
+const tree = [
   {
-    id: 1,
+    id: 'a',
+    name: 'Alpha',
     children: [
-      { id: 2 }
+      { id: 'b', name: 'Beta' }
     ]
   }
 ]
-Tree.validate(validTree) // no error thrown
 
-// Invalid tree (duplicate IDs)
-const invalidTree1 = [
-  { id: 1 },
-  { id: 1 }
-]
-try {
-  Tree.validate(invalidTree1)
-}
-catch (e) {
-  console.error(e.message) // "Duplicate ID found: 1"
-}
-
-// Invalid tree (circular reference)
-const node1 = { id: 1 }
-const node2 = {
-  id: 2,
-  children: [node1]
-}
-node1.children = [node2]
-const invalidTree2 = [node1]
-try {
-  Tree.validate(invalidTree2)
-}
-catch (e) {
-  console.error(e.message) // "Circular reference detected in node ID: 2"
-}
+console.log(Tree.validate(tree).isValid) // true
+const result = Tree.validate([
+  { id: 'a' },
+  { id: 'a' }
+])
+console.log(result.isValid, result.errors.length) // false 1
 ```
 
 ## API
 
-`validate<T extends TreeNode>(tree: T[], config?: TreeConfig): void`{lang="ts-type"}
+`validate<T = any>(tree: TreeNode<T> | TreeNode<T>[], config?: TreeConfigInput): { isValid: boolean, errors: string[] }`{lang="ts-type"}
 
 ### Parameters
 
 ::field-group
-  ::field{name="tree" type="T[]" required}
-  The source tree array.
+  ::field{name="tree" type="TreeNode<T> | TreeNode<T>[]" required}
+  A single root node or an array of roots.
   ::
 
-  :::field{name="config" type="TreeConfig"}
-  Configuration object for customizing the `id`, `pid`, `children` key names in the tree structure.
-  :::collapsible
-    ::field-group
-      ::field{name="id" type="string"}
-      Optional. The key name for the node's unique identifier. Defaults to "id".
-      ::
-
-      ::field{name="pid" type="string"}
-      Optional. The key name for the node's parent identifier. Defaults to "pid".
-      ::
-
-      ::field{name="children" type="string"}
-      Optional. The key name for the children array. Defaults to "children".
-      ::
-    ::
-  :::
-  :::
+  ::field{name="config" type="TreeConfigInput"}
+  Override any of `id`, `pid` and `children`. Each omitted key defaults to its own name.
+  ::
 ::
-
-### Returns
-
-If the tree structure is invalid, this method throws an `Error`.
 
 ## Changelog
 

@@ -12,66 +12,41 @@ links:
 
 ## Usage
 
-The `findById` method quickly finds and returns a node by its `id`. This is an efficient lookup operation.
+Uses strict equality with a string ID. Normalize IDs before building the tree. A miss returns `undefined`.
 
 ```ts [example.ts]
 import { Tree } from '@movk/core'
 
 const tree = [
   {
-    id: 1,
-    name: 'A',
+    id: 'a',
+    name: 'Alpha',
     children: [
-      { id: 2, name: 'B' }
+      { id: 'b', name: 'Beta' }
     ]
   }
 ]
 
-const node = Tree.findById(tree, 2)
-
-// node => { id: 2, name: 'B' }
+console.log(Tree.findById(tree, 'b')?.name) // 'Beta'
 ```
 
 ## API
 
-`findById<T extends TreeNode>(tree: T[], id: number | string, config?: TreeConfig): T | undefined`{lang="ts-type"}
+`findById<T = any>(tree: TreeNode<T> | TreeNode<T>[], id: string, config?: TreeConfigInput): TreeNode<T> | undefined`{lang="ts-type"}
 
 ### Parameters
 
 ::field-group
-  ::field{name="tree" type="T[]" required}
-  The source tree array.
+  ::field{name="tree" type="TreeNode<T> | TreeNode<T>[]" required}
+  A single root node or an array of roots.
   ::
 
-  ::field{name="id" type="number | string" required}
-  The ID of the node to find.
+  ::field{name="id" type="string" required}
+  The string ID to look up.
   ::
 
-  :::field{name="config" type="TreeConfig"}
-  Configuration object for customizing the `id`, `pid`, `children` key names in the tree structure.
-  :::collapsible
-    ::field-group
-      ::field{name="id" type="string"}
-      Optional. The key name for the node's unique identifier. Defaults to "id".
-      ::
-
-      ::field{name="pid" type="string"}
-      Optional. The key name for the node's parent identifier. Defaults to "pid".
-      ::
-
-      ::field{name="children" type="string"}
-      Optional. The key name for the children array. Defaults to "children".
-      ::
-    ::
-  :::
-  :::
-::
-
-### Returns
-
-::field-group
-  ::field{name="T | undefined"}
-  Returns the found node, or `undefined` if no match is found.
+  ::field{name="config" type="TreeConfigInput"}
+  Override any of `id`, `pid` and `children`. Each omitted key defaults to its own name.
   ::
 ::
 

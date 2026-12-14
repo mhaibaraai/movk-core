@@ -13,91 +13,47 @@ navigation.badge: v1.3.1
 
 ## Usage
 
-`updateNode` locates the node where `node[config.id] === targetId`, replaces it with the new node returned by `updater`. It only rebuilds the path from the root to the target node; untouched branches retain their original references. If the target is not found, the original tree is returned unchanged.
+Rebuilds only the matching node and its ancestors. A miss returns the original array. Preserve any needed fields and children in the callback.
 
 ```ts [example.ts]
 import { Tree } from '@movk/core'
 
 const tree = [
   {
-    id: '1',
+    id: 'a',
+    name: 'Alpha',
     children: [
-      { id: '2', name: 'old' }
+      { id: 'b', name: 'Beta' }
     ]
   }
 ]
 
-const next = Tree.updateNode(tree, '2', ({ node }) => ({ ...node, name: 'new' }))
-
-// tree remains unchanged
-// next[0].children[0].name === 'new'
-// next[0].children[0] is a new reference; untouched sibling branches retain their original references
+const next = Tree.updateNode(tree, 'b', ({ node }) => ({ ...node, name: 'New' }))
+console.log(Tree.findById(next, 'b')?.name) // 'New'
+console.log(Tree.findById(tree, 'b')?.name) // 'Beta'
 ```
 
 ## API
 
-`updateNode<T>(tree: TreeNode<T>[], targetId: string, updater: TreeTransformer<T, T>, config?: TreeConfig): TreeNode<T>[]`{lang="ts-type"}
+`updateNode<T = any>(tree: TreeNode<T>[], targetId: string, updater: TreeTransformer<T, T>, config?: TreeConfigInput): TreeNode<T>[]`{lang="ts-type"}
 
 ### Parameters
 
 ::field-group
   ::field{name="tree" type="TreeNode<T>[]" required}
-  The source tree array.
+  Array of root nodes.
   ::
 
   ::field{name="targetId" type="string" required}
-  The ID of the target node, matched against the key specified by `config.id`.
+  String ID to match exactly in the configured ID field.
   ::
 
-  :::field{name="updater" type="TreeTransformer<T, T>" required}
-  A node update function called on the matched node. Returns the replacement node.
-  The function receives a `context` object with the following properties:
-  :::collapsible
-    ::field-group
-      ::field{name="node" type="TreeNode<T>"}
-      The matched node currently being processed.
-      ::
+  ::field{name="updater" type="TreeTransformer<T, T>" required}
+  Return the complete replacement node. Preserve its children field to keep the subtree. The callback receives `node`, zero-based `depth`, `path` and the sibling `index`.
+  ::
 
-      ::field{name="depth" type="number"}
-      The depth of the node (root node is 0).
-      ::
-
-      ::field{name="path" type="TreeNode<T>[]"}
-      An array of nodes from the root to the current node (inclusive).
-      ::
-
-      ::field{name="index" type="number"}
-      The index of the current node among its siblings.
-      ::
-    ::
-  :::
-  :::
-
-  :::field{name="config" type="TreeConfig"}
-  Configuration object for customizing the `id`, `pid`, `children` key names in the tree structure.
-  :::collapsible
-    ::field-group
-      ::field{name="id" type="string"}
-      Optional. The key name for the node's unique identifier. Defaults to "id".
-      ::
-
-      ::field{name="pid" type="string"}
-      Optional. The key name for the node's parent identifier. Defaults to "pid".
-      ::
-
-      ::field{name="children" type="string"}
-      Optional. The key name for the children array. Defaults to "children".
-      ::
-    ::
-  :::
-  :::
-::
-
-### Returns
-
-::field-group
-  ::field{name="TreeNode<T>[]"}
-  The updated new tree array; returns the original tree if no match is found.
+  ::field{name="config" type="TreeConfigInput"}
+  Override any of `id`, `pid` and `children`. Each omitted key defaults to its own name.
   ::
 ::
 

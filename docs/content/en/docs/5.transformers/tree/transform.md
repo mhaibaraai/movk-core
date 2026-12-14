@@ -12,101 +12,42 @@ links:
 
 ## Usage
 
-The `transform` method traverses every node in the tree and uses a `transformer` function to convert each node into a new shape, building a tree with a new structure.
+Children are transformed first. Return the new node data from the callback. The method rebuilds the child arrays.
 
 ```ts [example.ts]
 import { Tree } from '@movk/core'
 
 const tree = [
   {
-    id: 1,
-    name: 'Admin',
+    id: 'a',
+    name: 'Alpha',
     children: [
-      { id: 2, name: 'Guest' }
+      { id: 'b', name: 'Beta' }
     ]
   }
 ]
 
-const transformedTree = Tree.transform(tree, ({ node }) => ({
-  key: node.id,
-  title: node.name,
-  children: [] // transformer handles child nodes
-}))
-
-/*
-transformedTree will be:
-[
-  {
-    key: 1,
-    title: 'Admin',
-    children: [
-      { key: 2, title: 'Guest', children: [] }
-    ]
-  }
-]
-*/
+const result = Tree.transform(tree, ({ node }) => ({ key: node.id }))
+console.log(result[0]?.children?.[0]?.key) // 'b'
 ```
 
 ## API
 
-`transform<T extends TreeNode, R extends TreeNode>(tree: T[], transformer: (context: VisitorContext<T>) => R, config?: TreeConfig): R[]`{lang="ts-type"}
+`transform<T = any, R = any>(tree: TreeNode<T> | TreeNode<T>[], transformer: TreeTransformer<T, R>, config?: TreeConfigInput): TreeNode<R>[]`{lang="ts-type"}
 
 ### Parameters
 
 ::field-group
-  ::field{name="tree" type="T[]" required}
-  The source tree array.
+  ::field{name="tree" type="TreeNode<T> | TreeNode<T>[]" required}
+  A single root node or an array of roots.
   ::
 
-  :::field{name="transformer" type="(context: VisitorContext<T>) => R" required}
-  A transformer function called for each node in the tree. Returns a new node object with the transformed structure.
-  The function receives a `context` object with the following properties:
-  :::collapsible
-    ::field-group
-      ::field{name="node" type="T"}
-      The node currently being processed.
-      ::
+  ::field{name="transformer" type="TreeTransformer<T, R>" required}
+  Return the new node data. The method rebuilds child arrays. The callback receives `node`, zero-based `depth`, `path` and the sibling `index`.
+  ::
 
-      ::field{name="depth" type="number"}
-      The depth of the node (root node is 0).
-      ::
-
-      ::field{name="path" type="T[]"}
-      An array of nodes from the root to the current node (inclusive).
-      ::
-
-      ::field{name="index" type="number"}
-      The index of the current node among its siblings.
-      ::
-    ::
-  :::
-  :::
-
-  :::field{name="config" type="TreeConfig"}
-  Configuration object for customizing the `id`, `pid`, `children` key names in the tree structure.
-  :::collapsible
-    ::field-group
-      ::field{name="id" type="string"}
-      Optional. The key name for the node's unique identifier. Defaults to "id".
-      ::
-
-      ::field{name="pid" type="string"}
-      Optional. The key name for the node's parent identifier. Defaults to "pid".
-      ::
-
-      ::field{name="children" type="string"}
-      Optional. The key name for the children array. Defaults to "children".
-      ::
-    ::
-  :::
-  :::
-::
-
-### Returns
-
-::field-group
-  ::field{name="R[]"}
-  Returns the transformed new tree array.
+  ::field{name="config" type="TreeConfigInput"}
+  Override any of `id`, `pid` and `children`. Each omitted key defaults to its own name.
   ::
 ::
 

@@ -12,89 +12,47 @@ links:
 
 ## Usage
 
-The `forEach` method traverses every node in the tree in depth-first order and executes the `visitor` function on each node.
+Visits nodes depth first. Returning `false` stops the entire traversal. Other results continue it.
 
 ```ts [example.ts]
 import { Tree } from '@movk/core'
 
 const tree = [
   {
-    id: 1,
-    name: 'A',
+    id: 'a',
+    name: 'Alpha',
     children: [
-      { id: 2, name: 'B' }
+      { id: 'b', name: 'Beta' }
     ]
   }
 ]
 
-const names: string[] = []
+const visited: string[] = []
 Tree.forEach(tree, ({ node }) => {
-  names.push(node.name)
+  visited.push(node.id)
+  return false
 })
-
-// names => ['A', 'B']
-
-// Early termination
-Tree.forEach(tree, ({ node }) => {
-  if (node.name === 'A') {
-    return false // stop traversal
-  }
-})
+console.log(visited) // ['a']
 ```
 
 ## API
 
-`forEach<T extends TreeNode>(tree: T[], visitor: (context: VisitorContext<T>) => void | false, config?: TreeConfig): void`{lang="ts-type"}
+`forEach<T = any>(tree: TreeNode<T> | TreeNode<T>[], visitor: TreeVisitor<T>, config?: TreeConfigInput): void`{lang="ts-type"}
 
 ### Parameters
 
 ::field-group
-  ::field{name="tree" type="T[]" required}
-  The source tree array.
+  ::field{name="tree" type="TreeNode<T> | TreeNode<T>[]" required}
+  A single root node or an array of roots.
   ::
 
-  :::field{name="predicate" type="(context: VisitorContext<T>) => boolean" required}
-  A predicate function called for each node in the tree. If the function returns `true`, that node and all its ancestor nodes will be retained in the result.
-  The function receives a `context` object with the following properties:
-  :::collapsible
-    ::field-group
-      ::field{name="node" type="T"}
-      The node currently being processed.
-      ::
+  ::field{name="visitor" type="TreeVisitor<T>" required}
+  Called for each visited node. Return `false` to end the traversal. The callback receives `node`, zero-based `depth`, `path` and the sibling `index`.
+  ::
 
-      ::field{name="depth" type="number"}
-      The depth of the node (root node is 0).
-      ::
-
-      ::field{name="path" type="T[]"}
-      An array of nodes from the root to the current node (inclusive).
-      ::
-
-      ::field{name="index" type="number"}
-      The index of the current node among its siblings.
-      ::
-    ::
-  :::
-  :::
-
-  :::field{name="config" type="TreeConfig"}
-  Configuration object for customizing the `id`, `pid`, `children` key names in the tree structure.
-  :::collapsible
-    ::field-group
-      ::field{name="id" type="string"}
-      Optional. The key name for the node's unique identifier. Defaults to "id".
-      ::
-
-      ::field{name="pid" type="string"}
-      Optional. The key name for the node's parent identifier. Defaults to "pid".
-      ::
-
-      ::field{name="children" type="string"}
-      Optional. The key name for the children array. Defaults to "children".
-      ::
-    ::
-  :::
-  :::
+  ::field{name="config" type="TreeConfigInput"}
+  Override any of `id`, `pid` and `children`. Each omitted key defaults to its own name.
+  ::
 ::
 
 ## Changelog

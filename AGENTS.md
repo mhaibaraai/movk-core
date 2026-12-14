@@ -84,7 +84,7 @@ pnpm clean
 - **视觉**：使用 v3 默认主色、中性色、字体与代码高亮主题，不在站点内覆盖
 - **组件覆盖**：`HeaderLogo` 覆盖遵循 layer 的覆盖契约；`useToolCall` 覆盖的 `state` 参数类型为 `string`
 - **MCP Server**：`docs/server/mcp/` 暴露 `list-functions`、`get-function`、`search-functions` 三个工具，`all-functions`、`tree-operations` 两个资源与 `find-function-for-usecase` 提示，供 AI 工具查询函数文档；服务实现以英文撰写
-- **Agent Skills**：`docs/skills/movk-core/SKILL.md` 由 layer 约定式发布到 `/.well-known/skills/`，配套 `docs/skills/index.json` 清单
+- Agent Skills 在 `mhaibaraai/skills` 维护。在该仓库运行 `pnpm generate` 同步本站的 `docs/prepare-skills.mjs`，不要手改生成文件。
 - **AI 集成文档**：位于 `docs/content/docs/1.getting-started/3.ai/`（MCP、LLMs.txt、Agent Skills）
 
 ### 环境变量（文档站）

@@ -12,79 +12,32 @@ links:
 
 ## Usage
 
-The `fromList` method converts a flat array with parent-child relationships (via `pid`) into a nested tree structure.
+Children can precede parents. A missing, unmatched or falsy parent ID (including numeric zero) creates a root. Use unique IDs of the same type. Existing children are rebuilt.
 
 ```ts [example.ts]
 import { Tree } from '@movk/core'
 
 const list = [
-  { id: 1, pid: 0, name: 'root' },
-  { id: 2, pid: 1, name: 'child 1' },
-  { id: 3, pid: 1, name: 'child 2' },
-  { id: 4, pid: 2, name: 'grandchild' }
+  { key: 'b', parent: 'a' },
+  { key: 'a', parent: null }
 ]
-
-const tree = Tree.fromList(list)
-
-/*
-tree will be:
-[
-  {
-    id: 1,
-    pid: 0,
-    name: 'root',
-    children: [
-      {
-        id: 2,
-        pid: 1,
-        name: 'child 1',
-        children: [
-          { id: 4, pid: 2, name: 'grandchild', children: [] }
-        ]
-      },
-      { id: 3, pid: 1, name: 'child 2', children: [] }
-    ]
-  }
-]
-*/
+const tree = Tree.fromList(list, { id: 'key', pid: 'parent' })
+console.log(tree[0]?.children?.[0]?.key) // 'b'
 ```
 
 ## API
 
-`fromList<T extends TreeNode>(list: T[], config?: TreeConfig): T[]`{lang="ts-type"}
+`fromList<T = any>(list: T[], config?: TreeConfigInput): TreeNode<T>[]`{lang="ts-type"}
 
 ### Parameters
 
 ::field-group
   ::field{name="list" type="T[]" required}
-  A flat array containing parent-child relationships.
+  Flat records. Normalize the types of node and parent IDs before conversion.
   ::
 
-  :::field{name="config" type="TreeConfig"}
-  Configuration object for customizing the `id`, `pid`, `children` key names in the tree structure.
-  :::collapsible
-    ::field-group
-      ::field{name="id" type="string"}
-      Optional. The key name for the node's unique identifier. Defaults to "id".
-      ::
-
-      ::field{name="pid" type="string"}
-      Optional. The key name for the node's parent identifier. Defaults to "pid".
-      ::
-
-      ::field{name="children" type="string"}
-      Optional. The key name for the children array. Defaults to "children".
-      ::
-    ::
-  :::
-  :::
-::
-
-### Returns
-
-::field-group
-  ::field{name="T[]"}
-  Returns a nested tree array.
+  ::field{name="config" type="TreeConfigInput"}
+  Override any of `id`, `pid` and `children`. Each omitted key defaults to its own name.
   ::
 ::
 
