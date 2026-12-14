@@ -12,6 +12,7 @@
   "dependencies": {
     "@ai-sdk/openai": "^4.0.134",
     "@ai-sdk/vue": "^4.0.195",
+    "@comark/plugin-shiki": "^0.10.1",
     "@comark/vue": "^0.10.1",
     "@modelcontextprotocol/server": "2.5.0",
     "@movk/core": "workspace:^",
