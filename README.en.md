@@ -1,9 +1,9 @@
-[![Movk Core Docs](https://core.mhaibaraai.cn/og-image.png)](https://core.mhaibaraai.cn/)
+[![Movk Core Docs](https://core.mhaibaraai.me/og-image.png)](https://core.mhaibaraai.me/)
 
 [简体中文](./README.md) | English
 
-[![Install MCP in Cursor](https://core.mhaibaraai.cn/mcp/badge.svg)](https://core.mhaibaraai.cn/mcp/deeplink)
-[![Install MCP in VS Code](https://core.mhaibaraai.cn/mcp/badge.svg?ide=vscode)](https://core.mhaibaraai.cn/mcp/deeplink?ide=vscode)
+[![Install MCP in Cursor](https://core.mhaibaraai.me/mcp/badge.svg)](https://core.mhaibaraai.me/mcp/deeplink)
+[![Install MCP in VS Code](https://core.mhaibaraai.me/mcp/badge.svg?ide=vscode)](https://core.mhaibaraai.me/mcp/deeplink?ide=vscode)
 
 > `@movk/core` is a modern, tree-shakable utility library for TypeScript projects, covering arrays, objects, strings, async operations, and more.
 
@@ -15,7 +15,7 @@
 [![License][license-src]][license-href]
 [![Movk Nuxt Docs][movk-nuxt-docs-src]][movk-nuxt-docs-href]
 
-- 📖 [Online Docs](https://core.mhaibaraai.cn/en)
+- 📖 [Online Docs](https://core.mhaibaraai.me/en)
 
 ## ✨ Features
 
@@ -131,4 +131,4 @@ src/
 [jsdocs-href]: https://www.jsdocs.io/package/@movk/core
 
 [movk-nuxt-docs-src]: https://img.shields.io/npm/v/@movk/nuxt-docs?label=Movk%20Nuxt%20Docs&color=00DC82
-[movk-nuxt-docs-href]: https://docs.mhaibaraai.cn
+[movk-nuxt-docs-href]: https://docs.mhaibaraai.me

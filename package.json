@@ -6,7 +6,7 @@
   "description": "为 TypeScript 项目设计的现代化、支持 Tree-Shaking 的工具函数库。",
   "author": "YiXuan <mhaibaraai@gmail.com>",
   "license": "MIT",
-  "homepage": "https://core.mhaibaraai.cn",
+  "homepage": "https://core.mhaibaraai.me",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/mhaibaraai/movk-core.git"
