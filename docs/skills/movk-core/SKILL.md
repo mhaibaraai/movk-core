@@ -12,7 +12,7 @@ description: Use @movk/core, a tree-shakable TypeScript utility library — type
 The `@movk/core` MCP server serves live function docs, source, and real examples. If not already configured, add it:
 
 ```bash
-claude mcp add --transport http movk-core https://core.mhaibaraai.cn/mcp
+claude mcp add --transport http movk-core https://core.mhaibaraai.me/mcp
 ```
 
 Tools:
