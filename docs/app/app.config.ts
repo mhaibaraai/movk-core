@@ -169,7 +169,7 @@ export default defineAppConfig({
       links: [
         {
           icon: 'i-lucide-message-circle-code',
-          to: 'https://core.mhaibaraai.cn/llms.txt',
+          to: 'https://core.mhaibaraai.me/llms.txt',
           target: '_blank',
           label: 'Open LLMs'
         },
@@ -187,7 +187,7 @@ export default defineAppConfig({
       },
       {
         'icon': 'i-lucide-mail',
-        'to': 'mailto:hi@mhaibaraai.cn',
+        'to': 'mailto:hi@mhaibaraai.me',
         'target': '_blank',
         'aria-label': 'YiXuan\'s Email'
       }

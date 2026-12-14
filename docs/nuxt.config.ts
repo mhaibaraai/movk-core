@@ -20,7 +20,7 @@ export default defineNuxtConfig({
 
   $production: {
     site: {
-      url: 'https://core.mhaibaraai.cn'
+      url: 'https://core.mhaibaraai.me'
     },
     content: {
       database: { type: 'd1', bindingName: 'DB' }
@@ -167,7 +167,7 @@ export default defineNuxtConfig({
   },
 
   llms: {
-    domain: 'https://core.mhaibaraai.cn',
+    domain: 'https://core.mhaibaraai.me',
     title: 'movk-core',
     description: '为 TypeScript 项目设计的现代化、支持 Tree-Shaking 的工具函数库。涵盖数组、对象、字符串、异步操作等多个方面，提供完整的类型定义和 Vue 组合式函数。',
     full: {

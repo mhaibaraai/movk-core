@@ -1,9 +1,9 @@
-[![Movk Core Docs](https://core.mhaibaraai.cn/og-image.png)](https://core.mhaibaraai.cn/)
+[![Movk Core Docs](https://core.mhaibaraai.me/og-image.png)](https://core.mhaibaraai.me/)
 
 简体中文 | [English](./README.en.md)
 
-[![Install MCP in Cursor](https://core.mhaibaraai.cn/mcp/badge.svg)](https://core.mhaibaraai.cn/mcp/deeplink)
-[![Install MCP in VS Code](https://core.mhaibaraai.cn/mcp/badge.svg?ide=vscode)](https://core.mhaibaraai.cn/mcp/deeplink?ide=vscode)
+[![Install MCP in Cursor](https://core.mhaibaraai.me/mcp/badge.svg)](https://core.mhaibaraai.me/mcp/deeplink)
+[![Install MCP in VS Code](https://core.mhaibaraai.me/mcp/badge.svg?ide=vscode)](https://core.mhaibaraai.me/mcp/deeplink?ide=vscode)
 
 > `@movk/core` 是一个为 TypeScript 项目设计的现代化、支持 Tree-Shaking 的工具函数库，涵盖了数组、对象、字符串、异步操作等多个方面。
 
@@ -15,7 +15,7 @@
 [![License][license-src]][license-href]
 [![Movk Nuxt Docs][movk-nuxt-docs-src]][movk-nuxt-docs-href]
 
-- 📖 [在线文档](https://core.mhaibaraai.cn)
+- 📖 [在线文档](https://core.mhaibaraai.me)
 
 ## ✨ 特性
 
@@ -134,4 +134,4 @@ src/
 [jsdocs-href]: https://www.jsdocs.io/package/@movk/core
 
 [movk-nuxt-docs-src]: https://img.shields.io/npm/v/@movk/nuxt-docs?label=Movk%20Nuxt%20Docs&color=00DC82
-[movk-nuxt-docs-href]: https://docs.mhaibaraai.cn
+[movk-nuxt-docs-href]: https://docs.mhaibaraai.me
